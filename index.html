@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Révision - Gestion de Projets</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #eee;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+        
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #e94560, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle { text-align: center; color: #888; margin-bottom: 25px; font-size: 1rem; }
+        
+        /* TOC */
+        .toc {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .toc h2 { color: #e94560; margin-bottom: 15px; font-size: 1.3rem; }
+        .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .toc-section { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; }
+        .toc-section h3 { color: #f39c12; font-size: 0.9rem; margin-bottom: 8px; }
+        .toc-section ul { list-style: none; }
+        .toc-section li { margin: 4px 0; }
+        .toc-section a { color: #aaa; text-decoration: none; font-size: 0.8rem; }
+        .toc-section a:hover { color: #e94560; }
+        
+        /* Sections */
+        section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #e94560;
+        }
+        section.concept { border-left-color: #e94560; }
+        section.avant { border-left-color: #3498db; }
+        section.pendant { border-left-color: #27ae60; }
+        section.risque { border-left-color: #e67e22; }
+        section.apres { border-left-color: #9b59b6; }
+        section.agile { border-left-color: #1abc9c; }
+        
+        h2 { color: #e94560; margin-bottom: 20px; font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+        h3 { color: #f39c12; margin: 20px 0 12px; font-size: 1.1rem; }
+        h4 { color: #3498db; margin: 15px 0 8px; font-size: 1rem; }
+        p { margin: 10px 0; }
+        
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 15px 0; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 15px 0; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 15px 0; }
+        
+        /* Cards */
+        .card {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card h4 { margin-top: 0; color: #e94560; }
+        .card-red { border-left: 3px solid #e74c3c; }
+        .card-blue { border-left: 3px solid #3498db; }
+        .card-green { border-left: 3px solid #27ae60; }
+        .card-yellow { border-left: 3px solid #f39c12; }
+        .card-purple { border-left: 3px solid #9b59b6; }
+        .card-cyan { border-left: 3px solid #1abc9c; }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        table thead, table tbody, table tr { display: table; width: 100%; table-layout: fixed; }
+        th, td { padding: 10px; text-align: left; border: 1px solid rgba(255,255,255,0.1); }
+        th { background: rgba(233, 69, 96, 0.2); color: #e94560; font-weight: 600; }
+        tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+        
+        /* Boxes */
+        .definition {
+            background: rgba(52, 152, 219, 0.15);
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .important {
+            background: rgba(231, 76, 60, 0.15);
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip {
+            background: rgba(46, 204, 113, 0.15);
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .exam-box {
+            background: rgba(155, 89, 182, 0.15);
+            border-left: 4px solid #9b59b6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning {
+            background: rgba(241, 196, 15, 0.15);
+            border-left: 4px solid #f1c40f;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        /* Schema ASCII */
+        .schema {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: pre;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            line-height: 1.4;
+            font-size: 0.85rem;
+        }
+        
+        code {
+            background: rgba(0,0,0,0.4);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            color: #e94560;
+        }
+        
+        ul, ol { margin: 10px 0 10px 25px; }
+        li { margin: 5px 0; }
+        
+        /* Triangle QCD */
+        .triangle {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(52, 152, 219, 0.2), rgba(46, 204, 113, 0.2));
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        footer { text-align: center; padding: 30px; color: #666; font-size: 0.85rem; }
+        
+        @media print {
+            body { background: white; color: black; }
+            section { border: 1px solid #ccc; page-break-inside: avoid; }
+        }
+        
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            h1 { font-size: 1.5rem; }
+            .toc-grid { grid-template-columns: 1fr 1fr; }
+            section { padding: 15px; }
+            h2 { font-size: 1.2rem; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .schema { font-size: 0.7rem; padding: 12px; }
+            table { font-size: 0.8rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .toc-grid { grid-template-columns: 1fr; }
+            .schema { font-size: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Gestion de Projets</h1>
+        <p class="subtitle">Concepts, méthodes et outils | Christian Vigouroux</p>
+        
+        <!-- TABLE DES MATIÈRES -->
+        <nav class="toc">
+            <h2>📑 Sommaire</h2>
+            <div class="toc-grid">
+                <div class="toc-section">
+                    <h3>🔴 Concept de Projet</h3>
+                    <ul>
+                        <li><a href="#definition">1. Définition</a></li>
+                        <li><a href="#caracteristiques">2. Caractéristiques</a></li>
+                        <li><a href="#acteurs">3. Acteurs</a></li>
+                        <li><a href="#cycle">4. Cycle de vie</a></li>
+                        <li><a href="#qcd">5. Triangle QCD</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🔵 Avant-Projet</h3>
+                    <ul>
+                        <li><a href="#probleme">6. Poser le problème</a></li>
+                        <li><a href="#brainstorming">7. Brainstorming</a></li>
+                        <li><a href="#mindmap">8. Mind Mapping</a></li>
+                        <li><a href="#qqoqccp">9. QQOQCCP</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🟢 Phase Projet</h3>
+                    <ul>
+                        <li><a href="#wbs">10. Découpage (WBS)</a></li>
+                        <li><a href="#rasci">11. Matrice RASCI</a></li>
+                        <li><a href="#planification">12. Planification</a></li>
+                        <li><a href="#pert">13. PERT & Chemin critique</a></li>
+                        <li><a href="#gantt">14. Diagramme de Gantt</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🟠 Risques & Suivi</h3>
+                    <ul>
+                        <li><a href="#risques">15. Gestion des risques</a></li>
+                        <li><a href="#criticite">16. Criticité</a></li>
+                        <li><a href="#tableau">17. Tableau de bord</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🟣 Après-Projet</h3>
+                    <ul>
+                        <li><a href="#cloture">18. Clôture</a></li>
+                        <li><a href="#audit">19. Audit & REX</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🔷 Méthodes Agiles</h3>
+                    <ul>
+                        <li><a href="#agile">20. Principes Agile</a></li>
+                        <li><a href="#scrum">21. SCRUM</a></li>
+                        <li><a href="#autres">22. Autres méthodes</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ==================== DÉFINITION ==================== -->
+        <section id="definition" class="concept">
+            <h2>🔴 1. Définition d'un Projet</h2>
+            
+            <div class="definition">
+                <strong>📌 Projet :</strong> Effort complexe, <strong>non répétitif</strong> et <strong>unique</strong>, limité par des contraintes de <strong>temps</strong>, de <strong>budget</strong> et de <strong>ressources</strong> ainsi que par des spécifications d'exécution conçues pour satisfaire les besoins d'un client.
+                <br><em>— Erik W. Larson & Clifford F. Gray</em>
+            </div>
+            
+            <h3>Ce qui définit un projet</h3>
+            <div class="grid-2">
+                <div class="card card-red">
+                    <h4>🎯 Objectif</h4>
+                    <ul>
+                        <li>Objectif précis et unique</li>
+                        <li>Une ambition à réaliser</li>
+                        <li>Résultat final défini</li>
+                    </ul>
+                </div>
+                <div class="card card-blue">
+                    <h4>⏱️ Temporalité</h4>
+                    <ul>
+                        <li>Début et fin déterminés</li>
+                        <li>Durée limitée</li>
+                        <li>Jalons à respecter</li>
+                    </ul>
+                </div>
+                <div class="card card-green">
+                    <h4>👥 Ressources</h4>
+                    <ul>
+                        <li>Ressources humaines</li>
+                        <li>Ressources matérielles</li>
+                        <li>Budget alloué</li>
+                    </ul>
+                </div>
+                <div class="card card-yellow">
+                    <h4>🔧 Actions</h4>
+                    <ul>
+                        <li>Travail non répétitif</li>
+                        <li>Œuvre collective</li>
+                        <li>Problèmes complexes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CARACTÉRISTIQUES ==================== -->
+        <section id="caracteristiques" class="concept">
+            <h2>🔴 2. Caractéristiques du Projet</h2>
+            
+            <div class="grid-3">
+                <div class="card"><h4>🔹 Unicité</h4><p>Chaque projet est unique</p></div>
+                <div class="card"><h4>🔹 Faisabilité</h4><p>Techniquement réalisable</p></div>
+                <div class="card"><h4>🔹 Risque</h4><p>Incertitude inhérente</p></div>
+                <div class="card"><h4>🔹 Temporalité</h4><p>Début et fin définis</p></div>
+                <div class="card"><h4>🔹 Apprentissage</h4><p>Acquisition de connaissances</p></div>
+                <div class="card"><h4>🔹 Anticipation</h4><p>Planification nécessaire</p></div>
+                <div class="card"><h4>🔹 Variables exogènes</h4><p>Facteurs externes</p></div>
+                <div class="card"><h4>🔹 Forte identité</h4><p>Caractère distinctif</p></div>
+                <div class="card"><h4>🔹 Pluridisciplinaire</h4><p>Compétences variées</p></div>
+            </div>
+            
+            <h3>Familles de projets</h3>
+            <table>
+                <tr><th>Type</th><th>Description</th><th>Exemples</th></tr>
+                <tr><td><strong>Projet d'ouvrage</strong></td><td>Ingénierie, projet "client"</td><td>Construction, infrastructure</td></tr>
+                <tr><td><strong>Projet produit</strong></td><td>Développement, projet "marché"</td><td>Nouveau produit, R&D</td></tr>
+                <tr><td><strong>Projet organisationnel</strong></td><td>Événementiel, transformation</td><td>Réorganisation, événement</td></tr>
+                <tr><td><strong>Projet de société</strong></td><td>Impact sociétal</td><td>Projets humanitaires</td></tr>
+            </table>
+        </section>
+
+        <!-- ==================== ACTEURS ==================== -->
+        <section id="acteurs" class="concept">
+            <h2>🔴 3. Les Acteurs du Projet</h2>
+            
+            <div class="grid-2">
+                <div class="card card-blue">
+                    <h4>👔 MOA - Maître d'Ouvrage (Client)</h4>
+                    <ul>
+                        <li>Personne morale propriétaire de l'ouvrage</li>
+                        <li>Représenté par le <strong>Directeur de projet</strong></li>
+                        <li>Définit les besoins et objectifs</li>
+                        <li>Valide et réceptionne l'ouvrage</li>
+                    </ul>
+                </div>
+                <div class="card card-green">
+                    <h4>🔧 MOE - Maître d'Œuvre (Fournisseur)</h4>
+                    <ul>
+                        <li>Personne morale qui réalise l'ouvrage</li>
+                        <li>Représenté par le <strong>Chef de projet</strong></li>
+                        <li>Exécute les travaux</li>
+                        <li>Responsable de l'atteinte des objectifs</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Rôles clés</h3>
+            <table>
+                <tr><th>Rôle</th><th>Responsabilités</th></tr>
+                <tr>
+                    <td><strong>Directeur de projet</strong></td>
+                    <td>Formalise les besoins, fixe objectifs coûts/délais, choisit le MOE, contrôle l'avancement, réceptionne</td>
+                </tr>
+                <tr>
+                    <td><strong>Chef de projet</strong></td>
+                    <td>Dirige l'équipe, pilote technique/qualité/coûts/délais, analyse les risques, informe (tableau de bord)</td>
+                </tr>
+            </table>
+            
+            <h3>Qualités du Chef de projet</h3>
+            <ul>
+                <li>Capacité à gérer des situations <strong>incertaines</strong></li>
+                <li>Connaissances générales et techniques</li>
+                <li>Capacités d'<strong>analyse</strong></li>
+                <li>Aptitudes <strong>relationnelles</strong>, négociation, délégation</li>
+                <li>Disponibilité</li>
+            </ul>
+        </section>
+
+        <!-- ==================== CYCLE DE VIE ==================== -->
+        <section id="cycle" class="concept">
+            <h2>🔴 4. Cycle de Vie du Projet</h2>
+            
+            <div class="schema">
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│  DÉFINITION │───►│ PLANIFICATION│───►│  EXÉCUTION  │───►│   CLÔTURE   │
+│  (Choix)    │    │             │    │             │    │             │
+└─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
+      │                  │                  │                  │
+      ▼                  ▼                  ▼                  ▼
+   Idée             Planning           Réalisation        Livraison
+   Étude            Ressources         Suivi              Bilan
+   Faisabilité      Budget             Contrôle           REX</div>
+
+            <h3>Deux grandes phases</h3>
+            <div class="grid-2">
+                <div class="card card-yellow">
+                    <h4>🌀 Phase de désordre</h4>
+                    <p>On imagine des solutions et on vérifie leur faisabilité compte tenu des contraintes</p>
+                </div>
+                <div class="card card-green">
+                    <h4>📐 Phase d'ordre</h4>
+                    <p>Toutes les actions importantes sont définies, ordonnancées et réalisées avec contrôle permanent</p>
+                </div>
+            </div>
+            
+            <h3>Étude de faisabilité (4 étapes)</h3>
+            <ol>
+                <li>Analyse des <strong>besoins</strong> du projet</li>
+                <li>Établissement et proposition de <strong>scénarios</strong> possibles</li>
+                <li><strong>Sélection</strong> du scénario</li>
+                <li><strong>Lancement</strong> du projet</li>
+            </ol>
+        </section>
+
+        <!-- ==================== TRIANGLE QCD ==================== -->
+        <section id="qcd" class="concept">
+            <h2>🔴 5. Triangle QCD</h2>
+            
+            <div class="definition">
+                <strong>📌 Gestion de projet :</strong> Ensemble des outils de gestion pour conduire le projet en termes de <strong>performances techniques</strong>, <strong>contrôle des coûts</strong>, <strong>qualité</strong> et <strong>maîtrise des délais</strong>.
+            </div>
+            
+            <div class="schema">
+                            QUALITÉ
+                               ▲
+                              /|\
+                             / | \
+                            /  |  \
+                           /   |   \
+                          /    ●    \     ● = Équilibre optimal
+                         /     |     \
+                        /      |      \
+                       /       |       \
+                      /________|________\
+                   COÛTS ◄─────┴─────► DÉLAIS
+
+┌─────────────────────────────────────────────────────────────┐
+│  De bonne qualité + Rapide = PLUS CHER                      │
+│  De bonne qualité + Pas cher = PLUS LENT                    │
+│  Rapide + Pas cher = RISQUE DE MAL FONCTIONNER              │
+│  Les trois en même temps = UTOPIE ?                         │
+└─────────────────────────────────────────────────────────────┘</div>
+
+            <div class="important">
+                <strong>⚠️ Compromis nécessaire :</strong> Il est impossible d'optimiser les 3 dimensions simultanément. Le chef de projet doit prioriser selon les besoins du client.
+            </div>
+        </section>
+
+        <!-- ==================== POSER LE PROBLÈME ==================== -->
+        <section id="probleme" class="avant">
+            <h2>🔵 6. Poser le Problème</h2>
+            
+            <div class="warning">
+                <strong>⚠️ Conseil :</strong> Poser le problème en termes de <strong>CAUSES</strong> et non uniquement de <strong>SYMPTÔMES</strong> !
+            </div>
+            
+            <h3>Exemple : Machine en panne</h3>
+            <table>
+                <tr><th>Formulation</th><th>Approche</th></tr>
+                <tr><td>Comment remettre la ligne en marche rapidement ?</td><td>Réparation urgente</td></tr>
+                <tr><td>Comment éviter que la machine retombe en panne ?</td><td>Prévention (cause racine)</td></tr>
+                <tr><td>Puis-je réaliser la production sur une autre ligne ?</td><td>Solution alternative</td></tr>
+                <tr><td>Recruter des intérimaires pour conditionner manuellement</td><td>Contournement</td></tr>
+            </table>
+        </section>
+
+        <!-- ==================== BRAINSTORMING ==================== -->
+        <section id="brainstorming" class="avant">
+            <h2>🔵 7. Brainstorming</h2>
+            
+            <div class="definition">
+                <strong>📌 Brainstorming :</strong> Méthode de réflexion et créativité de groupe consistant à produire le <strong>maximum d'idées</strong> possibles dans une <strong>durée limitée</strong>, en tirant parti de la capacité à penser cumulée du groupe.
+            </div>
+            
+            <h3>Les 2 temps</h3>
+            <div class="grid-2">
+                <div class="card card-yellow">
+                    <h4>🌈 Pensée DIVERGENTE (Créative)</h4>
+                    <ul>
+                        <li>Place à l'imagination</li>
+                        <li><strong>Pas de censure</strong> ni autocensure</li>
+                        <li>Phase rapide et spontanée</li>
+                        <li>Multiplier les idées</li>
+                        <li>Surfer sur les idées des autres</li>
+                    </ul>
+                </div>
+                <div class="card card-blue">
+                    <h4>🎯 Pensée CONVERGENTE (Critique)</h4>
+                    <ul>
+                        <li>Transformer les idées en solutions</li>
+                        <li>Respecter les critères</li>
+                        <li>Solutions réalistes et réalisables</li>
+                        <li>Perfectibles</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Les 5 règles d'or</h3>
+            <table>
+                <tr><th>#</th><th>Règle</th><th>Explication</th></tr>
+                <tr><td>1</td><td>Reporter tout jugement</td><td>Ne pas critiquer, suspendre son jugement</td></tr>
+                <tr><td>2</td><td>Penser librement</td><td>Imagination, spontanéité, inattendu</td></tr>
+                <tr><td>3</td><td>Tabler sur la quantité</td><td>Maximum d'idées, même farfelues</td></tr>
+                <tr><td>4</td><td>Développer les idées</td><td>"Oui, et..." plutôt que "Oui, mais..."</td></tr>
+                <tr><td>5</td><td>Combiner les idées</td><td>2 idées ensemble = nouvelle idée</td></tr>
+            </table>
+            
+            <div class="tip">
+                <strong>💡 Conseil :</strong> Une idée = un post-it. Limiter à 1 heure maximum.
+            </div>
+        </section>
+
+        <!-- ==================== MIND MAPPING ==================== -->
+        <section id="mindmap" class="avant">
+            <h2>🔵 8. Mind Mapping (Carte heuristique)</h2>
+            
+            <div class="definition">
+                <strong>📌 Mind Map :</strong> Représentation en arborescence d'une hiérarchie des liaisons entre les éléments d'une idée ou d'un projet.
+            </div>
+            
+            <h3>Les 4 étapes</h3>
+            <ol>
+                <li><strong>Image centrale</strong> évocatrice du sujet</li>
+                <li>Générer des <strong>ramifications</strong> principales</li>
+                <li>Ajouter des <strong>sous-branches</strong> (images et mots associés)</li>
+                <li>Utiliser un <strong>graphisme significatif</strong> (couleurs, hiérarchie)</li>
+            </ol>
+            
+            <h3>Usages</h3>
+            <ul>
+                <li>Organiser les idées après un brainstorming</li>
+                <li>Prise de notes</li>
+                <li>Cartographier les processus d'un projet</li>
+                <li>Technique de révision</li>
+            </ul>
+            
+            <div class="tip">
+                <strong>💡 Outils gratuits :</strong> FreeMind, XMind, Coggle, MindMeister
+            </div>
+        </section>
+
+        <!-- ==================== QQOQCCP ==================== -->
+        <section id="qqoqccp" class="avant">
+            <h2>🔵 9. Méthode QQOQCCP</h2>
+            
+            <div class="schema">
+┌──────────────────────────────────────────────────────────┐
+│                      QQOQCCP                              │
+│                                                          │
+│   Q  QUI ?       → Qui est concerné ? Responsable ?      │
+│   Q  QUOI ?      → De quoi s'agit-il ? Quel problème ?   │
+│   O  OÙ ?        → Où cela se passe-t-il ?               │
+│   Q  QUAND ?     → Quand ? Depuis quand ? Fréquence ?    │
+│   C  COMMENT ?   → Comment cela se produit-il ?          │
+│   C  COMBIEN ?   → Combien ? Quantité ? Coût ?           │
+│   P  POURQUOI ?  → Pourquoi ? Pour quoi faire ?          │
+│                                                          │
+└──────────────────────────────────────────────────────────┘</div>
+
+            <div class="exam-box">
+                <strong>📌 Usage :</strong> Outil d'analyse pour cadrer un problème, définir le périmètre d'un projet ou préparer un plan d'action.
+            </div>
+        </section>
+
+        <!-- ==================== WBS ==================== -->
+        <section id="wbs" class="pendant">
+            <h2>🟢 10. Découpage du Projet (WBS)</h2>
+            
+            <div class="definition">
+                <strong>📌 WBS (Work Breakdown Structure) :</strong> Plan détaillé du projet décomposé en <strong>lots de travaux</strong>, c'est-à-dire en tâches de courte durée avec date de début, date de fin, ressources et coûts.
+            </div>
+            
+            <h3>Les 4 étapes du découpage</h3>
+            <ol>
+                <li>Définir l'<strong>envergure</strong> du projet (objectifs, livrables, jalons)</li>
+                <li>Établir les <strong>priorités</strong> du projet (matrice des priorités)</li>
+                <li>Créer la <strong>structure de découpage</strong></li>
+                <li><strong>Affecter</strong> les tâches aux membres de l'équipe</li>
+            </ol>
+            
+            <h3>Estimation des durées (Formule PERT)</h3>
+            <div class="important">
+                <strong>📐 Durée moyenne =</strong> (D<sub>optimiste</sub> + 4 × D<sub>probable</sub> + D<sub>pessimiste</sub>) / 6
+            </div>
+            
+            <h3>Relations entre tâches</h3>
+            <table>
+                <tr><th>Question</th><th>Relation</th></tr>
+                <tr><td>Quelles tâches avant celle-ci ?</td><td><strong>Antécédents</strong></td></tr>
+                <tr><td>Quelles tâches après celle-ci ?</td><td><strong>Successeurs</strong></td></tr>
+                <tr><td>Quelles tâches en même temps ?</td><td><strong>Parallèles</strong></td></tr>
+            </table>
+        </section>
+
+        <!-- ==================== RASCI ==================== -->
+        <section id="rasci" class="pendant">
+            <h2>🟢 11. Matrice RASCI</h2>
+            
+            <div class="definition">
+                <strong>📌 RASCI :</strong> Matrice des responsabilités indiquant "qui fait quoi" pour chaque activité du projet.
+            </div>
+            
+            <table>
+                <tr><th>Lettre</th><th>Rôle</th><th>Description</th></tr>
+                <tr class="card-red"><td><strong>R</strong></td><td>Responsible (Exécutant)</td><td>Réalise l'action, coordonne l'équipe</td></tr>
+                <tr class="card-purple"><td><strong>A</strong></td><td>Accountable (Décideur)</td><td>Décide en dernier ressort, valide</td></tr>
+                <tr class="card-blue"><td><strong>S</strong></td><td>Support</td><td>Assiste le responsable</td></tr>
+                <tr class="card-yellow"><td><strong>C</strong></td><td>Consulted</td><td>Expert consulté avant décision</td></tr>
+                <tr class="card-green"><td><strong>I</strong></td><td>Informed</td><td>Tenu informé, pas de participation active</td></tr>
+            </table>
+            
+            <div class="tip">
+                <strong>💡 Règle :</strong> Une seule personne <strong>A</strong> (Accountable) par tâche !
+            </div>
+        </section>
+
+        <!-- ==================== PLANIFICATION ==================== -->
+        <section id="planification" class="pendant">
+            <h2>🟢 12. Planification</h2>
+            
+            <div class="definition">
+                <strong>📌 Planification :</strong> Déterminer et ordonnancer les tâches, estimer leurs charges et déterminer les profils nécessaires à leur réalisation.
+            </div>
+            
+            <h3>Matrice d'Eisenhower</h3>
+            <div class="schema">
+                         URGENT              PAS URGENT
+              ┌───────────────────┬───────────────────┐
+              │                   │                   │
+   IMPORTANT  │   À TRAITER       │   À PLANIFIER     │
+              │  IMMÉDIATEMENT    │                   │
+              │                   │                   │
+              ├───────────────────┼───────────────────┤
+              │                   │                   │
+ PAS IMPORTANT│   À DÉLÉGUER      │   À SUPPRIMER     │
+              │                   │                   │
+              │                   │                   │
+              └───────────────────┴───────────────────┘
+
+"Ce qui est important est rarement urgent
+ et ce qui est urgent rarement important" - Eisenhower</div>
+
+            <h3>Trois méthodes de planification</h3>
+            <div class="grid-3">
+                <div class="card card-blue">
+                    <h4>Antécédents (CPM)</h4>
+                    <p>Nœuds = activités</p>
+                    <p>Flèches = dépendances</p>
+                    <p>→ MS Project</p>
+                </div>
+                <div class="card card-green">
+                    <h4>PERT</h4>
+                    <p>Flèches = activités</p>
+                    <p>Nœuds = événements</p>
+                    <p>→ Chemin critique</p>
+                </div>
+                <div class="card card-yellow">
+                    <h4>GANTT</h4>
+                    <p>Barres horizontales</p>
+                    <p>Temps en abscisse</p>
+                    <p>→ Vision temporelle</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PERT ==================== -->
+        <section id="pert" class="pendant">
+            <h2>🟢 13. PERT & Chemin Critique</h2>
+            
+            <h3>Les 8 règles essentielles</h3>
+            <ol>
+                <li>Tracé de <strong>gauche à droite</strong></li>
+                <li>Une activité ne peut commencer que si toutes les précédentes sont <strong>terminées</strong></li>
+                <li>Les flèches indiquent <strong>antériorité</strong> et <strong>progression</strong></li>
+                <li>Chaque activité a un <strong>numéro unique</strong></li>
+                <li>Numéro d'une activité <strong>&gt;</strong> numéros des antécédents</li>
+                <li><strong>Pas de boucles</strong> (on ne repasse pas 2 fois)</li>
+                <li><strong>Pas de conditionnels</strong> ("si... alors...")</li>
+                <li>Un seul nœud de <strong>début</strong> et un seul nœud de <strong>fin</strong></li>
+            </ol>
+            
+            <h3>Calcul des dates</h3>
+            <div class="schema">
+┌────────────────────────────────────────────────────────────┐
+│  Pour chaque tâche :                                       │
+│                                                            │
+│  • Date au plus tôt (ES) = Max(EF des antécédents)         │
+│  • Fin au plus tôt (EF) = ES + Durée                       │
+│  • Date au plus tard (LS) = LF - Durée                     │
+│  • Fin au plus tard (LF) = Min(LS des successeurs)         │
+│                                                            │
+│  • MARGE TOTALE = LS - ES = LF - EF                        │
+│  • MARGE LIBRE = ES(successeur) - EF                       │
+│                                                            │
+│  CHEMIN CRITIQUE = Tâches avec marge = 0                   │
+│  (Tout retard sur ces tâches retarde le projet)            │
+└────────────────────────────────────────────────────────────┘</div>
+
+            <div class="important">
+                <strong>⚠️ Chemin critique :</strong> Chemin le plus long à travers le réseau. Toute tâche sur ce chemin a une marge nulle.
+            </div>
+        </section>
+
+        <!-- ==================== GANTT ==================== -->
+        <section id="gantt" class="pendant">
+            <h2>🟢 14. Diagramme de Gantt</h2>
+            
+            <div class="schema">
+Tâches    │ S1 │ S2 │ S3 │ S4 │ S5 │ S6 │ S7 │ S8 │
+──────────┼────┼────┼────┼────┼────┼────┼────┼────┤
+Tâche A   │████████│    │    │    │    │    │    │
+Tâche B   │    │████████████│    │    │    │    │
+Tâche C   │    │    │████████│    │    │    │    │
+Tâche D   │    │    │    │    │████████████████│
+Tâche E   │    │    │    │    │    │████████│    │
+──────────┴────┴────┴────┴────┴────┴────┴────┴────┘
+
+████ = Durée de la tâche
+→ Visualisation claire du planning temporel</div>
+
+            <h3>Avantages du Gantt</h3>
+            <ul>
+                <li>Vision globale du projet dans le temps</li>
+                <li>Identification des <strong>chevauchements</strong></li>
+                <li>Suivi de l'<strong>avancement</strong></li>
+                <li>Communication facile avec les parties prenantes</li>
+            </ul>
+        </section>
+
+        <!-- ==================== RISQUES ==================== -->
+        <section id="risques" class="risque">
+            <h2>🟠 15. Gestion des Risques</h2>
+            
+            <div class="definition">
+                <strong>📌 Risque :</strong> Condition ou événement plus ou moins prévisible susceptible d'avoir des effets positifs ou négatifs sur les <strong>coûts</strong>, le <strong>calendrier</strong> ou la <strong>qualité</strong> du projet.
+            </div>
+            
+            <h3>Processus en 4 étapes</h3>
+            <div class="schema">
+┌─────────────────┐     ┌─────────────────┐
+│  1. IDENTIFIER  │────►│   2. ÉVALUER    │
+│                 │     │                 │
+│  - Objectifs    │     │  - Gravité      │
+│  - Ressources   │     │  - Probabilité  │
+│  - Risques      │     │  - Criticité    │
+└─────────────────┘     └────────┬────────┘
+        ▲                        │
+        │                        ▼
+┌───────┴─────────┐     ┌─────────────────┐
+│    4. SUIVRE    │◄────│   3. PRÉVENIR   │
+│                 │     │                 │
+│  - Mise à jour  │     │  - Réduction    │
+│  - Changements  │     │  - Évitement    │
+│  - Contrôle     │     │  - Transfert    │
+└─────────────────┘     │  - Acceptation  │
+                        │  - Plan B       │
+                        └─────────────────┘</div>
+        </section>
+
+        <!-- ==================== CRITICITÉ ==================== -->
+        <section id="criticite" class="risque">
+            <h2>🟠 16. Évaluation de la Criticité</h2>
+            
+            <div class="important">
+                <strong>📐 Formule :</strong> CRITICITÉ = GRAVITÉ × FRÉQUENCE (probabilité)
+            </div>
+            
+            <h3>Matrice des risques</h3>
+            <div class="schema">
+PROBABILITÉ
+    5 │     │     │ ███ │ ███ │ ███ │
+    4 │     │ ░░░ │ ███ │ ███ │ ███ │
+    3 │     │ ░░░ │ ░░░ │ ███ │ ███ │
+    2 │     │     │ ░░░ │ ░░░ │ ███ │
+    1 │     │     │     │ ░░░ │ ░░░ │
+      └─────┴─────┴─────┴─────┴─────┘
+        1     2     3     4     5     GRAVITÉ
+
+███ = Risques critiques (à gérer en priorité)
+░░░ = Risques modérés (à surveiller)
+    = Risques faibles (acceptables)</div>
+
+            <div class="exam-box">
+                <strong>📌 Loi de Pareto :</strong> 20% des risques sont responsables de 80% de la criticité.
+            </div>
+            
+            <h3>Stratégies de réponse aux risques</h3>
+            <table>
+                <tr><th>Stratégie</th><th>Description</th></tr>
+                <tr><td><strong>Réduction</strong></td><td>Diminuer probabilité ou impact</td></tr>
+                <tr><td><strong>Évitement</strong></td><td>Éliminer la cause du risque</td></tr>
+                <tr><td><strong>Transfert</strong></td><td>Assurance, sous-traitance</td></tr>
+                <tr><td><strong>Acceptation</strong></td><td>Vivre avec le risque (faible criticité)</td></tr>
+                <tr><td><strong>Plan B</strong></td><td>Solution de substitution prête</td></tr>
+            </table>
+        </section>
+
+        <!-- ==================== TABLEAU DE BORD ==================== -->
+        <section id="tableau" class="risque">
+            <h2>🟠 17. Tableau de Bord & Indicateurs</h2>
+            
+            <div class="definition">
+                <strong>📌 Indicateur :</strong> Outil d'information et de suivi simple (valeur, pourcentage...) qui compare les résultats obtenus avec les objectifs initiaux et met en évidence les écarts significatifs.
+            </div>
+            
+            <h3>Caractéristiques d'un bon indicateur</h3>
+            <ul>
+                <li>Quantitatif ou qualitatif</li>
+                <li>Compare résultats vs objectifs</li>
+                <li>Met en évidence les <strong>écarts</strong></li>
+                <li>Source et fournisseur clairement définis</li>
+            </ul>
+            
+            <h3>Destinataires du tableau de bord</h3>
+            <div class="grid-2">
+                <div class="card"><h4>Chef de projet</h4><p>Vision en temps réel</p></div>
+                <div class="card"><h4>Équipe projet</h4><p>Impact des actions sur le projet global</p></div>
+                <div class="card"><h4>Client / MOA</h4><p>Reporting, communication</p></div>
+                <div class="card"><h4>Direction</h4><p>Vision synthétique du portefeuille</p></div>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Tableau de bord prospectif (Kaplan & Norton) :</strong> 4 axes équilibrés : satisfaction clients, efficacité opérationnelle, motivation salariés, résultats financiers.
+            </div>
+        </section>
+
+        <!-- ==================== CLÔTURE ==================== -->
+        <section id="cloture" class="apres">
+            <h2>🟣 18. Clôture du Projet</h2>
+            
+            <h3>Types de clôture</h3>
+            <table>
+                <tr><th>Type</th><th>Description</th></tr>
+                <tr><td>Normale</td><td>Projet terminé avec succès</td></tr>
+                <tr><td>Prématurée</td><td>Arrêt avant la fin prévue</td></tr>
+                <tr><td>Perpétuelle</td><td>Projet qui n'en finit pas</td></tr>
+                <tr><td>Échec</td><td>Objectifs non atteints</td></tr>
+                <tr><td>Changement de priorités</td><td>Réorientation stratégique</td></tr>
+            </table>
+            
+            <h3>Activités de clôture</h3>
+            <ul>
+                <li>Obtenir l'<strong>approbation du client</strong> pour la livraison</li>
+                <li>Payer toutes les <strong>factures fournisseurs</strong></li>
+                <li><strong>Réaffecter</strong> les membres de l'équipe</li>
+                <li>Rédiger le <strong>rapport final</strong></li>
+                <li>Organiser une <strong>petite fête</strong> ! 🎉</li>
+            </ul>
+        </section>
+
+        <!-- ==================== AUDIT & REX ==================== -->
+        <section id="audit" class="apres">
+            <h2>🟣 19. Audit & Retour d'Expérience</h2>
+            
+            <div class="definition">
+                <strong>📌 Audit de projet :</strong> Processus méthodique, indépendant et documenté pour déterminer dans quelle mesure les exigences satisfont aux référentiels du projet.
+            </div>
+            
+            <h3>Questions du rapport final</h3>
+            <ul>
+                <li>Qu'est-ce qui a <strong>bien fonctionné</strong> ?</li>
+                <li>Qu'est-ce qui a <strong>mal fonctionné</strong> ?</li>
+                <li>Comment le <strong>résultat</strong> a-t-il été obtenu ?</li>
+                <li>Comment le projet a-t-il été <strong>géré</strong> ?</li>
+            </ul>
+            
+            <h3>Contenu du rapport final</h3>
+            <ul>
+                <li><strong>Classification</strong> : type, taille, ressources, technologie</li>
+                <li><strong>Recommandations</strong> : mesures correctives, réussites</li>
+                <li><strong>Leçons apprises</strong> : erreurs à éviter, bonnes pratiques</li>
+            </ul>
+            
+            <div class="exam-box">
+                <strong>📌 Citation :</strong> "Quiconque ne peut se souvenir du passé est condamné à le revivre." — George Santayana
+            </div>
+        </section>
+
+        <!-- ==================== AGILE ==================== -->
+        <section id="agile" class="agile">
+            <h2>🔷 20. Méthodes Agiles</h2>
+            
+            <div class="definition">
+                <strong>📌 Manifeste Agile (2001) :</strong> 17 experts en développement logiciel définissent 4 valeurs fondamentales.
+            </div>
+            
+            <h3>Les 4 valeurs du Manifeste</h3>
+            <table>
+                <tr><th>Privilégier...</th><th>...plutôt que</th></tr>
+                <tr><td><strong>Individus et interactions</strong></td><td>Processus et outils</td></tr>
+                <tr><td><strong>Fonctionnalités opérationnelles</strong></td><td>Documentation exhaustive</td></tr>
+                <tr><td><strong>Collaboration avec le client</strong></td><td>Négociation contractuelle</td></tr>
+                <tr><td><strong>Acceptation du changement</strong></td><td>Suivi d'un plan</td></tr>
+            </table>
+            
+            <h3>Principes clés</h3>
+            <ul>
+                <li>Développement <strong>itératif</strong> (mini-projets)</li>
+                <li>Découpage en <strong>itérations</strong> définies avec le client</li>
+                <li>Macro-planning adaptable</li>
+                <li>Assumer qu'on ne peut pas <strong>tout prévoir</strong></li>
+            </ul>
+            
+            <h3>Avantages des méthodes Agiles</h3>
+            <div class="grid-3">
+                <div class="card card-green"><h4>Communication</h4><p>Clarification continue des exigences</p></div>
+                <div class="card card-blue"><h4>Visibilité</h4><p>Client voit l'avancement</p></div>
+                <div class="card card-yellow"><h4>Qualité</h4><p>Tests en continu</p></div>
+                <div class="card card-red"><h4>Risques</h4><p>Détection plus tôt</p></div>
+                <div class="card card-purple"><h4>Motivation</h4><p>Satisfaction d'atteindre les objectifs</p></div>
+                <div class="card card-cyan"><h4>Coûts</h4><p>Arrêt possible si plus de budget</p></div>
+            </div>
+        </section>
+
+        <!-- ==================== SCRUM ==================== -->
+        <section id="scrum" class="agile">
+            <h2>🔷 21. SCRUM</h2>
+            
+            <div class="definition">
+                <strong>📌 SCRUM :</strong> Méthode Agile créée par Ken Schwaber et Jeff Sutherland (1993), inspirée du rugby. Le ScrumMaster, comme un demi de mêlée, stimule l'équipe et donne le tempo.
+            </div>
+            
+            <h3>Terminologie SCRUM</h3>
+            <table>
+                <tr><th>Terme</th><th>Description</th></tr>
+                <tr><td><strong>Product Backlog</strong></td><td>Liste des fonctionnalités classées par priorité</td></tr>
+                <tr><td><strong>Sprint Backlog</strong></td><td>Items sélectionnés pour le sprint en cours</td></tr>
+                <tr><td><strong>Sprint</strong></td><td>Itération de 2-4 semaines (durée fixe)</td></tr>
+                <tr><td><strong>Release</strong></td><td>Version produite par une série de sprints</td></tr>
+                <tr><td><strong>Daily Scrum</strong></td><td>Mêlée quotidienne (15 min debout)</td></tr>
+            </table>
+            
+            <h3>Cycle SCRUM</h3>
+            <div class="schema">
+┌─────────────────────────────────────────────────────────────┐
+│                                                             │
+│   PRODUCT      Sprint        SPRINT       DAILY      Démo   │
+│   BACKLOG  ──► Planning ──►  BACKLOG  ──► SCRUM  ──► +      │
+│               Meeting                     (15min)    Bilan  │
+│                                                             │
+│                    └──────── SPRINT (2-4 sem) ────────┘     │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+Daily Scrum - 3 questions :
+1. Qu'ai-je fait depuis la dernière mêlée ?
+2. Que vais-je faire d'ici la prochaine ?
+3. Quels obstacles me freinent ?</div>
+
+            <h3>Rôles SCRUM</h3>
+            <div class="grid-3">
+                <div class="card card-blue">
+                    <h4>Product Owner</h4>
+                    <p>Représente le client</p>
+                    <p>Gère le Product Backlog</p>
+                    <p>Définit les priorités</p>
+                </div>
+                <div class="card card-green">
+                    <h4>Scrum Master</h4>
+                    <p>Facilitateur</p>
+                    <p>Protège l'équipe</p>
+                    <p>Élimine les obstacles</p>
+                </div>
+                <div class="card card-yellow">
+                    <h4>Dev Team</h4>
+                    <p>Auto-organisée</p>
+                    <p>Cross-fonctionnelle</p>
+                    <p>5-9 personnes</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== AUTRES MÉTHODES ==================== -->
+        <section id="autres" class="agile">
+            <h2>🔷 22. Autres Méthodes</h2>
+            
+            <h3>Méthodes classiques et hybrides</h3>
+            <table>
+                <tr><th>Méthode</th><th>Description</th></tr>
+                <tr><td><strong>PRINCE2</strong></td><td>Méthode structurée en 7 processus, 7 thèmes, 7 principes</td></tr>
+                <tr><td><strong>Cycle en V</strong></td><td>Phases descendantes (conception) puis montantes (validation)</td></tr>
+                <tr><td><strong>Modèle en spirale</strong></td><td>Itérations avec analyse de risques à chaque cycle</td></tr>
+                <tr><td><strong>Design Thinking</strong></td><td>Centré utilisateur : Empathie → Définir → Idéer → Prototyper → Tester</td></tr>
+                <tr><td><strong>Lean Management</strong></td><td>Élimination des gaspillages, amélioration continue</td></tr>
+            </table>
+            
+            <h3>Outils Lean</h3>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>5S</h4>
+                    <p>Seiri (Trier), Seiton (Ranger), Seiso (Nettoyer), Seiketsu (Standardiser), Shitsuke (Respecter)</p>
+                </div>
+                <div class="card">
+                    <h4>Poka Yoke</h4>
+                    <p>Dispositifs anti-erreur pour éviter les défauts</p>
+                </div>
+                <div class="card">
+                    <h4>VSM</h4>
+                    <p>Value Stream Mapping : cartographie des flux</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== RÉSUMÉ ==================== -->
+        <section style="border-left: 4px solid #e94560;">
+            <h2>📝 Résumé Express - Checklist Examen</h2>
+            
+            <h3>🔴 Concepts clés</h3>
+            <table>
+                <tr><th>Concept</th><th>À retenir</th></tr>
+                <tr><td>Projet</td><td>Unique, temporaire, ressources limitées, objectif précis</td></tr>
+                <tr><td>MOA vs MOE</td><td>Client vs Fournisseur / Directeur vs Chef de projet</td></tr>
+                <tr><td>Triangle QCD</td><td>Qualité - Coûts - Délais (compromis nécessaire)</td></tr>
+                <tr><td>Cycle de vie</td><td>Définition → Planification → Exécution → Clôture</td></tr>
+            </table>
+            
+            <h3>🔵 Outils d'avant-projet</h3>
+            <table>
+                <tr><th>Outil</th><th>Usage</th></tr>
+                <tr><td>Brainstorming</td><td>Générer des idées (divergent → convergent)</td></tr>
+                <tr><td>Mind Mapping</td><td>Organiser les idées en arborescence</td></tr>
+                <tr><td>QQOQCCP</td><td>Cadrer le problème (Qui, Quoi, Où, Quand, Comment, Combien, Pourquoi)</td></tr>
+            </table>
+            
+            <h3>🟢 Outils de planification</h3>
+            <table>
+                <tr><th>Outil</th><th>Usage</th></tr>
+                <tr><td>WBS</td><td>Découpage en lots de travaux</td></tr>
+                <tr><td>RASCI</td><td>Responsabilités (R=fait, A=décide, S=aide, C=consulté, I=informé)</td></tr>
+                <tr><td>PERT</td><td>Réseau de tâches, chemin critique, marges</td></tr>
+                <tr><td>Gantt</td><td>Planning visuel temporel</td></tr>
+                <tr><td>Eisenhower</td><td>Urgent/Important → Priorités</td></tr>
+            </table>
+            
+            <h3>🟠 Risques</h3>
+            <table>
+                <tr><th>Concept</th><th>À retenir</th></tr>
+                <tr><td>Criticité</td><td>Gravité × Fréquence</td></tr>
+                <tr><td>Pareto</td><td>20% des risques = 80% de la criticité</td></tr>
+                <tr><td>Stratégies</td><td>Réduction, Évitement, Transfert, Acceptation, Plan B</td></tr>
+            </table>
+            
+            <h3>🔷 Agile / SCRUM</h3>
+            <table>
+                <tr><th>Concept</th><th>À retenir</th></tr>
+                <tr><td>Valeurs Agile</td><td>Individus, Fonctionnel, Collaboration, Changement</td></tr>
+                <tr><td>Sprint</td><td>Itération 2-4 semaines (durée fixe)</td></tr>
+                <tr><td>Daily Scrum</td><td>15 min debout : fait / à faire / obstacles</td></tr>
+                <tr><td>Rôles</td><td>Product Owner, Scrum Master, Dev Team</td></tr>
+            </table>
+        </section>
+
+        <footer>
+            <p>📚 Fiche de révision - Gestion de Projets</p>
+            <p>Christian Vigouroux | ENSISA</p>
+        </footer>
+    </div>
+</body>
+</html>
